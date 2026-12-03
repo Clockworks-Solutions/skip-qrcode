@@ -287,10 +287,48 @@ swift test
 - On iOS, check that `NSCameraUsageDescription` is in your `Info.plist`
 - On Android, check Logcat for errors tagged `QRScanner` or `CameraPermissionActivity`
 
-**Codes aren't detected**
-- `QRScannerView` reads QR codes only, not other barcode types
-- Only codes fully inside the view are reported; in a small box, move the code into the frame
-- Make sure the code is well lit
+**Scanner doesn't appear:**
+- Ensure you're running on iOS 17.0 or later
+- Check that `NSCameraUsageDescription` is in your Info.plist
+- Verify camera permissions are granted
+
+**Scanner shows but doesn't scan:**
+- Check that `DataScannerViewController.isSupported` returns true
+- Ensure good lighting conditions
+- Try different barcode types
+
+### Android
+
+**Scanner crashes on launch:**
+- Verify all dependencies are properly resolved
+- Check that camera permissions are declared in manifest
+- Ensure device has a working camera
+
+**Scanned results not returning:**
+- Check LogCat for error messages (tag: `MLKitScanActivity`, `ScanHostActivity`)
+- Ensure ML Kit dependencies are included
+- Verify network connectivity (ML Kit may download models)
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+### Development Setup
+
+1. Clone the repository
+2. Install Skip: `brew install skiptools/skip/skip`
+3. Open in Xcode or your preferred IDE
+4. Make your changes
+5. Run tests: `swift test` or `skip test`
+6. Submit a PR
+
+## Credits
+
+Built with [Skip](https://skip.dev) - Swift for iOS and Android
+
+**Technologies Used:**
+- iOS: VisionKit, SwiftUI
+- Android: ML Kit, CameraX, Kotlin, Jetpack Compose
 
 ## License
 
